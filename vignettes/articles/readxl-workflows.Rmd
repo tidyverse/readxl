@@ -76,6 +76,8 @@ identical(mtcars_xl, mtcars_alt[])
 
 Yes! If we needed to restart or troubleshoot this fictional analysis, `mtcars-raw.csv` is available as a second, highly accessible alternative to `datasets.xlsx`.
 
+When a cell contains a formula, `read_excel()` imports the result saved in the workbook, if present. In this [example inventory workbook](https://spreadsheettoapp.ai/examples/inventory-stale-formula-cache.xlsx), cell F8 contains 9, but the formula in K8 still has a saved result of 20. The imported data and the CSV snapshot both contain 20. To capture the current formula results, recalculate and save the workbook in your spreadsheet application before taking the snapshot. After recalculating this example, the same import reads 0 from K8.
+
 ## Iterate over multiple worksheets in a workbook
 
 Some Excel workbooks contain only data and you are tempted to ask "Why, God, why is this data stored in Excel? Why not store this as a series of CSV files?" One possible answer is this: because the workbook structure keeps them all together.
