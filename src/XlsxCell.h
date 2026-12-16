@@ -300,7 +300,7 @@ public:
     case CELL_NUMERIC:
     {
       rapidxml::xml_node<>* v = cell_->first_node("v");
-      return POSIXctFromSerial(atof(v->value()), is1904);
+      return POSIXctFromSerial(atof(v->value()), is1904, row(), col());
     }
 
     default:

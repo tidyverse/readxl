@@ -332,7 +332,7 @@ public:
 
     case CELL_DATE:
     case CELL_NUMERIC:
-      return POSIXctFromSerial(cell_->d, is1904);
+      return POSIXctFromSerial(cell_->d, is1904, row(), col());
 
     default:
       cpp11::warning("Unrecognized cell type at %s: '%s'",
