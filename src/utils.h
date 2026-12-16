@@ -61,6 +61,8 @@ inline double dateRound(double dttm) {
   return ms / 1000;
 }
 
+inline std::string cellPosition(const int row, const int col);
+
 // this is even more horrible
 // correct for Excel's faithful re-implementation of the Lotus 1-2-3 bug,
 // in which February 29, 1900 is included in the date system, even though 1900
@@ -70,17 +72,19 @@ inline double dateRound(double dttm) {
 // If date is *prior* to the non-existent leap day: add a day
 // If date is on the non-existent leap day: warn and return NA
 // Otherwise: do nothing
-inline double POSIXctFromSerial(double xlDate, bool is1904) {
+inline double POSIXctFromSerial(double xlDate, bool is1904, int row, int col) {
   if (!is1904 && xlDate < 61) {
     if (xlDate < 60) {
       xlDate = xlDate + 1;
     } else {
-      cpp11::warning("NA inserted for impossible 1900-02-29 datetime");
+      cpp11::warning("NA inserted for impossible 1900-02-29 datetime in %s",
+                     cellPosition(row, col).c_str());
       return NA_REAL;
     }
   }
   if (xlDate < 0) {
-    cpp11::warning("NA inserted for an unsupported date prior to 1900");
+    cpp11::warning("NA inserted for an unsupported date prior to 1900 in %s",
+                   cellPosition(row, col).c_str());
     return NA_REAL;
   } else {
     return dateRound((xlDate - dateOffset(is1904)) * 86400);
