@@ -20,6 +20,8 @@ public:
   {
     if (progress_) {
       pb_ = RProgress::RProgress(":spin");
+      // Clearing more than one column can wrap the spinner output.
+      pb_.set_width(1);
       pb_.set_total(1);
       pb_.set_show_after(0);
     }
