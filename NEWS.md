@@ -2,7 +2,7 @@
 
 * `read_excel()` and friends no longer clear the console line when an import finishes before the progress spinner appears (#709, @M-Colley).
 
-* Clearing the progress spinner no longer writes blank lines when the R output width exceeds the terminal width (#744, @M-Colley).
+* `read_excel()` and friends no longer write blank lines when they clear the progress spinner and the R output width exceeds the terminal width (#744, @M-Colley).
 
 # readxl 1.6.0
 
