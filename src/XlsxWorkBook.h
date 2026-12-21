@@ -24,6 +24,7 @@ class XlsxWorkBook {
     int n_;
     cpp11::writable::strings names_;
     cpp11::writable::strings id_;
+    cpp11::writable::strings states_;
     std::map<std::string, std::string> target_;
 
     // populate workbook element of part_
@@ -62,7 +63,7 @@ class XlsxWorkBook {
       part_["officeDocument"] = removeLeadingSlashes(m->second);
     }
 
-    // populates n_, names_, id_
+    // populates n_, names_, id_, states_
     void parse_workbook(const std::string& path) {
       std::string workbookXml = zip_buffer(path, part_["officeDocument"]);
 
@@ -86,6 +87,7 @@ class XlsxWorkBook {
           n_ *= 2;
           names_ = Rf_lengthgets(names_, n_);
           id_ = Rf_lengthgets(id_, n_);
+          states_ = Rf_lengthgets(states_, n_);
         }
         rapidxml::xml_attribute<>* name = sheet->first_attribute("name");
         names_[i] = (name != NULL) ? Rf_mkCharCE(name->value(), CE_UTF8) : NA_STRING;
@@ -93,12 +95,16 @@ class XlsxWorkBook {
         rapidxml::xml_attribute<>* id = sheet->first_attribute("id");
         id_[i] = (id != NULL) ? Rf_mkCharCE(id->value(), CE_UTF8) : NA_STRING;
 
+        rapidxml::xml_attribute<>* state = sheet->first_attribute("state");
+        states_[i] = Rf_mkCharCE(state != NULL ? state->value() : "visible", CE_UTF8);
+
         i++;
       }
 
       if (i != n_) {
         names_ = Rf_lengthgets(names_, i);
         id_ = Rf_lengthgets(id_, i);
+        states_ = Rf_lengthgets(states_, i);
         n_ = i;
       }
     }
@@ -155,7 +161,8 @@ class XlsxWorkBook {
     PackageRelations(const std::string& path) :
     n_(100),
     names_(n_),
-    id_(n_)
+    id_(n_),
+    states_(n_)
     {
       parse_package_rels(path);
       parse_workbook(path);
@@ -164,6 +171,10 @@ class XlsxWorkBook {
 
     cpp11::strings names() const {
       return names_;
+    }
+
+    cpp11::strings states() const {
+      return states_;
     }
 
     int n_sheets() const {
@@ -220,6 +231,10 @@ public:
 
   cpp11::strings sheets() const {
     return rel_.names();
+  }
+
+  cpp11::strings sheetStates() const {
+    return rel_.states();
   }
 
   bool is1904() const {

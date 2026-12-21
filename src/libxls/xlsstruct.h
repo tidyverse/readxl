@@ -128,8 +128,8 @@ WIND1;
 typedef struct BOUNDSHEET
 {
     DWORD	filepos;
-    BYTE	type;
     BYTE	visible;
+    BYTE	type;
     char	name[XLS_FLEXIBLE_ARRAY];
 }
 BOUNDSHEET;
