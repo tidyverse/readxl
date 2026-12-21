@@ -1,3 +1,49 @@
+test_that("sheet information preserves workbook order in both formats", {
+  for (extension in c("xls", "xlsx")) {
+    path <- readxl_example(paste0("datasets.", extension))
+    sheets <- excel_sheets(path)
+    expect_identical(
+      excel_sheet_info(path),
+      tibble::tibble(name = sheets, state = "visible")
+    )
+  }
+})
+
+test_that("sheet information reports hidden and very hidden xlsx sheets", {
+  skip_if(Sys.which(Sys.getenv("R_ZIPCMD", "zip")) == "")
+
+  directory <- withr::local_tempdir()
+  utils::unzip(readxl_example("datasets.xlsx"), exdir = directory)
+  withr::local_dir(directory)
+  workbook <- "xl/workbook.xml"
+  xml <- readLines(workbook, warn = FALSE)
+  xml <- sub(
+    '<sheet name="chickwts" ',
+    '<sheet name="chickwts" state="hidden" ',
+    xml,
+    fixed = TRUE
+  )
+  xml <- sub(
+    '<sheet name="quakes" ',
+    '<sheet name="quakes" state="veryHidden" ',
+    xml,
+    fixed = TRUE
+  )
+  writeLines(xml, workbook, useBytes = TRUE)
+
+  path <- "hidden.xlsx"
+  files <- list.files(all.files = TRUE, recursive = TRUE)
+  expect_identical(utils::zip(path, files, flags = "-q"), 0L)
+  expect_identical(
+    excel_sheet_info(path),
+    tibble::tibble(
+      name = c("mtcars", "chickwts", "quakes"),
+      state = c("visible", "hidden", "veryHidden")
+    )
+  )
+  expect_identical(excel_sheets(path), c("mtcars", "chickwts", "quakes"))
+})
+
 test_that("informative error when requesting non-existent sheet by name", {
   expect_snapshot(
     error = TRUE,

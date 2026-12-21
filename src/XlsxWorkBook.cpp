@@ -6,6 +6,14 @@ cpp11::strings xlsx_sheets(std::string path) {
 }
 
 [[cpp11::register]]
+cpp11::list xlsx_sheet_info(std::string path) {
+  using namespace cpp11::literals;
+  XlsxWorkBook wb(path);
+  return cpp11::writable::list({"name"_nm = wb.sheets(),
+                               "state"_nm = wb.sheetStates()});
+}
+
+[[cpp11::register]]
 std::vector<std::string> xlsx_strings(std::string path) {
   return XlsxWorkBook(path).stringTable();
 }

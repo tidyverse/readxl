@@ -20,12 +20,20 @@ xls_sheets <- function(path) {
   .Call(`_readxl_xls_sheets`, path)
 }
 
+xls_sheet_info <- function(path) {
+  .Call(`_readxl_xls_sheet_info`, path)
+}
+
 xls_date_formats <- function(path) {
   .Call(`_readxl_xls_date_formats`, path)
 }
 
 xlsx_sheets <- function(path) {
   .Call(`_readxl_xlsx_sheets`, path)
+}
+
+xlsx_sheet_info <- function(path) {
+  .Call(`_readxl_xlsx_sheet_info`, path)
 }
 
 xlsx_strings <- function(path) {

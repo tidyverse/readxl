@@ -2,9 +2,12 @@
 % Please edit documentation in R/excel-sheets.R
 \name{excel_sheets}
 \alias{excel_sheets}
+\alias{excel_sheet_info}
 \title{List all sheets in an excel spreadsheet}
 \usage{
 excel_sheets(path, password = NULL)
+
+excel_sheet_info(path, password = NULL)
 }
 \arguments{
 \item{path}{Path to the xls/xlsx file.}
@@ -23,6 +26,12 @@ get the password from the user.
 as a single string.
 }}
 }
+\value{
+\code{excel_sheets()} returns a character vector of sheet names.
+\code{excel_sheet_info()} returns a tibble with character columns \code{name} and
+\code{state}. Sheet states are \code{"visible"}, \code{"hidden"}, and \code{"veryHidden"}.
+Very hidden sheets cannot be unhidden from the Excel sheet menu.
+}
 \description{
 The list of sheet names is especially useful when you want to iterate over
 all of the sheets in a workbook. The \href{https://readxl.tidyverse.org/articles/readxl-workflows.html}{readxl Workflows article}
@@ -30,9 +39,14 @@ provides several worked examples of this, showing how to combine readxl with
 other packages in the tidyverse, such as purrr, or with base R functions like
 \code{\link[=lapply]{lapply()}}.
 }
+\details{
+Use \code{excel_sheet_info()} to identify hidden sheets. Both functions list
+sheets in workbook order, including hidden sheets.
+}
 \examples{
 excel_sheets(readxl_example("datasets.xlsx"))
 excel_sheets(readxl_example("datasets.xls"))
+excel_sheet_info(readxl_example("datasets.xlsx"))
 
 # To load all sheets in a workbook, use lapply()
 path <- readxl_example("datasets.xls")

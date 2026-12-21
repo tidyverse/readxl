@@ -20,6 +20,7 @@ class XlsWorkBook {
   // kept as data + accessor in XlsWorkBook vs. member function in XlsxWorkBook
   int n_sheets_;
   cpp11::writable::strings sheets_;
+  cpp11::writable::strings states_;
 
 public:
 
@@ -45,8 +46,13 @@ public:
 
     n_sheets_ = pWB_->sheets.count;
     sheets_ = cpp11::writable::strings(n_sheets());
+    states_ = cpp11::writable::strings(n_sheets());
+    const char* states[] = {"visible", "hidden", "veryHidden"};
     for (int i = 0; i < n_sheets_; ++i) {
       sheets_[i] = Rf_mkCharCE((char*) pWB_->sheets.sheet[i].name, CE_UTF8);
+      // The upper six bits of the BoundSheet8 visibility byte are reserved.
+      unsigned int state = pWB_->sheets.sheet[i].visibility & 0x03;
+      states_[i] = state < 3 ? Rf_mkChar(states[state]) : NA_STRING;
     }
 
     is1904_ = pWB_->is1904;
@@ -65,6 +71,10 @@ public:
 
   cpp11::strings sheets() const {
     return sheets_;
+  }
+
+  cpp11::strings sheetStates() const {
+    return states_;
   }
 
   bool is1904() const {
