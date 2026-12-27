@@ -349,7 +349,8 @@ private:
       return false;
     }
 
-    return atoi(date1904->value()) == 1;
+    const char* value = date1904->value();
+    return atoi(value) == 1 || std::string(value) == "true";
   }
 
 };

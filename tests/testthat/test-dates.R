@@ -12,6 +12,22 @@ test_that("dates respect worksheet date setting", {
   expect_equal(d1900$X1, ISOdate(2000, 01, 01, 0, tz = "UTC"))
 })
 
+test_that("xlsx accepts the word true for the 1904 date system", {
+  read_part <- zip_buffer
+  local_mocked_bindings(zip_buffer = function(zip_path, file_path) {
+    part <- read_part(zip_path, file_path)
+    if (file_path != "xl/workbook.xml") {
+      return(part)
+    }
+    xml <- sub('date1904="false"', 'date1904="true"', rawToChar(part))
+    charToRaw(xml)
+  })
+
+  path <- test_sheet("dates-1900-LibreOffice.xlsx")
+  out <- read_xlsx(path, range = "A1", col_names = "x")
+  expect_equal(out$x, ISOdate(2004, 1, 2, 0, tz = "UTC"))
+})
+
 ## #187 Date/times missing a second
 test_that("date subsecond rounding works [xlsx]", {
   df <- read_excel(test_sheet("datetime-rounding.xlsx"))
