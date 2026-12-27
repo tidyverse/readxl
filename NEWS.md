@@ -1,6 +1,6 @@
 # readxl (development version)
 
-* `read_excel()` no longer counts leading blank rows after skipped content toward `n_max` in xlsx files (@greglum).
+* `read_excel()` no longer counts leading blank rows after skipped content toward `n_max` in xlsx files (#822, @greglum).
 
 # readxl 1.6.0
 
