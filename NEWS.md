@@ -1,6 +1,6 @@
 # readxl (development version)
 
-* `read_excel()` reads dates correctly when an xlsx workbook specifies the 1904 date system with `date1904="true"` (@greglum).
+* `read_excel()` reads dates correctly when an xlsx workbook specifies the 1904 date system with `date1904="true"` (#821, @greglum).
 
 # readxl 1.6.0
 
