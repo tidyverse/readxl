@@ -75,6 +75,16 @@ test_that("explicit skip of leading junk, implicit skip of blank rows", {
   expect_identical(xls, ref)
 })
 
+test_that("skipped text before blank rows does not reduce n_max", {
+  out <- read_excel(
+    skipping_xlsx,
+    sheet = "occupied_row_and_blank_row",
+    skip = 1,
+    n_max = 2
+  )
+  expect_identical(out, ref[1:2, ])
+})
+
 test_that("explicit skip of leading junk and blank rows", {
   xlsx <- read_excel(
     skipping_xlsx,

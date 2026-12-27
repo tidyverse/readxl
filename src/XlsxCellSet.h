@@ -1,5 +1,7 @@
 #pragma once
 
+#include <climits>
+
 #include "cpp11/integers.hpp"
 #include "cpp11/list.hpp"
 #include "cpp11/protect.hpp"
@@ -152,10 +154,12 @@ private:
           // it's own location, we store that instead
           XlsxCell xcell(cell, i, j);
 
-          if (nominal_needs_checking) {
+          if (nominal_needs_checking && i >= nominal_.minRow()) {
             if (i > nominal_.minRow()) { // implicit skip happened
+              const int shift = i - nominal_.minRow();
+              const int last = nominal_.maxRow();
               nominal_.update(
-                i, i + nominal_.maxRow() - nominal_.minRow(),
+                i, last > INT_MAX - shift ? INT_MAX : last + shift,
                 nominal_.minCol(), nominal_.maxCol()
               );
             }
